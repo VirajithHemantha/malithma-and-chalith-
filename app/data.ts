@@ -58,5 +58,5 @@ export const invitation = {
   },
 
   // Google Apps Script web app URL (ends in /exec) that saves RSVPs & wishes. See google-apps-script/Code.gs.
-  googleScriptUrl: "",
+  googleScriptUrl: "https://script.google.com/macros/s/AKfycbyN40-kuZJJM1-nVFD8WSQODRSh1G0oAsBfUpIcY2v4eMW5fYkS4pj0nRAMlW14hGgm/exec",
 };
