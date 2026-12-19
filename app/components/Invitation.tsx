@@ -8,6 +8,7 @@ import Countdown from "./Countdown";
 import Curtain from "./Curtain";
 import Rsvp from "./Rsvp";
 import SaveTheDate from "./SaveTheDate";
+import Wishes from "./Wishes";
 import { archCard, DiamondDivider, Photo, Reveal, RingsIcon, SectionTitle } from "./ui";
 
 const NAV = [
@@ -47,7 +48,7 @@ function Initials({ amp }: { amp: string }) {
   );
 }
 
-export default function Invitation() {
+export default function Invitation({ guest }: { guest?: string }) {
   const [opened, setOpened] = useState(false);
   const [active, setActive] = useState("hero");
   const audio = useRef<HTMLAudioElement>(null);
@@ -191,9 +192,22 @@ export default function Invitation() {
                   {inv.groom}
                 </span>
               </h2>
-              <p className="max-w-[30ch] text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink, textWrap: "balance" }}>
-                request the honour of your presence at the celebration of their marriage
-              </p>
+              {guest ? (
+                <p className="flex max-w-full flex-col items-center gap-2 text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink }}>
+                  <span>We cordially invite</span>
+                  <span
+                    className="max-w-full break-words normal-case tracking-[0.02em]"
+                    style={{ fontFamily: F.serif, color: "#A8842F", fontSize: "clamp(1.5rem,4.5vw,2.1rem)", lineHeight: 1.25, textWrap: "balance" }}
+                  >
+                    {guest}
+                  </span>
+                  <span>to celebrate our special day with us</span>
+                </p>
+              ) : (
+                <p className="max-w-[30ch] text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink, textWrap: "balance" }}>
+                  request the honour of your presence at the celebration of their marriage
+                </p>
+              )}
               <DiamondDivider />
               <p className="text-[0.95rem] uppercase tracking-[0.2em]" style={{ fontFamily: F.sans, color: C.green }}>
                 {inv.dateLong}
@@ -372,7 +386,11 @@ export default function Invitation() {
       </div>
 
       <div className="relative" style={{ zIndex: 2 }}>
-        <Rsvp />
+        <Rsvp guest={guest} />
+      </div>
+
+      <div className="relative" style={{ zIndex: 2 }}>
+        <Wishes guest={guest} />
       </div>
 
       {/* footer */}

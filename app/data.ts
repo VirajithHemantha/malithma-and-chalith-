@@ -25,9 +25,12 @@ export const F = {
 };
 
 export const invitation = {
-  bride: "Nethmi",
-  groom: "Kavindu",
-  initials: ["N", "K"] as const,
+  bride: "Malithma",
+  groom: "Chalith",
+  initials: ["M", "C"] as const,
+  // TODO: the date, times, events, dress code and venue below are still the template's samples.
+  // Replace them with the details on the couple's card before sending any links.
+
   // ISO date-time with Sri Lanka offset — drives the countdown & calendar links
   weddingStart: "2027-12-12T09:45:00+05:30",
   weddingEnd: "2027-12-12T23:30:00+05:30",
@@ -57,4 +60,6 @@ export const invitation = {
     address: "Dadella, Galle 80000, Sri Lanka",
   },
 
+  // Google Apps Script web app URL (ends in /exec) that saves RSVPs & wishes. See google-apps-script/Code.gs.
+  googleScriptUrl: "",
 };
