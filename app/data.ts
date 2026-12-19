@@ -1,18 +1,18 @@
 // All invitation content lives here — edit this file to personalise the template.
 
 export const C = {
-  bg: "#FBF8F1",
-  ink: "#3A4039",
-  green: "#4A6151",
-  greenDark: "#2F4137",
-  greenMid: "#587261",
-  greenDeep: "#3E5341",
-  sage: "#8FA58B",
-  gold: "#C7A24B",
-  goldLight: "#D8BE84",
-  muted: "#79817A",
-  card: "#FFFDF8",
-  cream: "#F6EFDD",
+  bg: "#FBFAF8",
+  ink: "#33302D",
+  primary: "#2B2927",
+  primaryDark: "#1C1A19",
+  primaryMid: "#4A4642",
+  primaryDeep: "#2B2927",
+  accentSoft: "#8C857B",
+  accent: "#756D64",
+  accentLight: "#CFC8BE",
+  muted: "#5F5952",
+  card: "#FFFFFF",
+  cream: "#FAF8F5",
 };
 
 export const F = {
@@ -28,15 +28,18 @@ export const invitation = {
   bride: "Malithma",
   groom: "Chalith",
   initials: ["M", "C"] as const,
-  // TODO: the date, times, events, dress code and venue below are still the template's samples.
-  // Replace them with the details on the couple's card before sending any links.
-
-  // ISO date-time with Sri Lanka offset — drives the countdown & calendar links
-  weddingStart: "2027-12-12T09:45:00+05:30",
-  weddingEnd: "2027-12-12T23:30:00+05:30",
-  dateLong: "Sunday, December 12, 2027",
-  dateShort: "12 . 12 . 27",
-  rsvpBy: "Kindly respond by the 15th of November 2027",
+  parents: ["Mr & Mrs Perera", "Mr & Mrs Liyanage"] as const,
+  // ISO date-time with Sri Lanka offset, drives the countdown & calendar links.
+  // The card gives no finishing time; weddingEnd is only used for the calendar entry.
+  weddingStart: "2027-01-21T09:15:00+05:30",
+  weddingEnd: "2027-01-21T16:00:00+05:30",
+  dateLong: "Thursday, January 21, 2027",
+  dateShort: "21 | 01 | 2027",
+  rsvpBy: "RSVP (Regrets only)",
+  contacts: [
+    { name: "Chalith", phone: "077-5704125" },
+    { name: "Malithma", phone: "076-0390296" },
+  ],
   maxGuests: 4,
 
   // Photos (set to null to show the "Your photo" placeholder)
@@ -45,19 +48,13 @@ export const invitation = {
 
 
   events: [
-    { icon: "rings", title: "PORUWA CEREMONY", time: "9:45 AM", place: "Jetwing Lighthouse, Galle", detail: "Traditional Poruwa ceremony on the Ocean Lawn" },
-    { icon: "utensils", title: "RECEPTION", time: "6:30 PM", place: "Jetwing Lighthouse, Galle", detail: "Dinner, music and dancing in the Ballroom" },
+    { icon: "heart", title: "WEDDING CELEBRATION", time: "From 9.15 AM onwards", place: "Clover Banquet & Resorts", detail: "Kelaniya" },
+    { icon: "rings", title: "PORUWA CEREMONY", time: "9.30 AM", place: "Clover Banquet & Resorts", detail: "Kelaniya" },
   ],
 
-  dressCode: {
-    title: "Formal / Traditional",
-    text: "Sarees, osariyas and suits in soft sage, olive green, ivory or gold would be lovely.",
-    palette: ["#4A6151", "#8FA58B", "#F8F3EA", "#D8BE84", "#C7A24B"],
-  },
-
   venue: {
-    name: "Jetwing Lighthouse",
-    address: "Dadella, Galle 80000, Sri Lanka",
+    name: "Clover Banquet & Resorts",
+    address: "Kelaniya, Sri Lanka",
   },
 
   // Google Apps Script web app URL (ends in /exec) that saves RSVPs & wishes. See google-apps-script/Code.gs.

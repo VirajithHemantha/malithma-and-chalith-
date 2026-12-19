@@ -6,7 +6,7 @@ html {
 
 body {
   margin: 0;
-  background: #fbf8f1;
+  background: #fbfaf8;
 }
 
 @keyframes lvPetalFall {
@@ -23,4 +23,22 @@ body {
 }
 .lv-shine {
   animation: lvShine 2.8s ease-in-out infinite;
+}
+
+/* Scalloped lace edging, as on the couple's printed card. --lace sets its width. */
+.lace {
+  --lace: 22px;
+  border: var(--lace) solid transparent;
+  border-image: url(/lace/frame.svg) 80 round;
+  background-clip: padding-box !important;
+  /* Snap the width to whole scallops (each is 1.5x --lace wide) so no gaps show between them. --w is the wanted width. */
+  width: calc(round(down, min(var(--w, 100%), 100%) - 2 * var(--lace), 1.5 * var(--lace)) + 2 * var(--lace));
+  margin-inline: auto;
+}
+.lace-strip {
+  height: 40px;
+  background: url(/lace/edge.svg) repeat-x center / 60px 40px;
+}
+@media (min-width: 640px) {
+  .lace { --lace: 32px; }
 }

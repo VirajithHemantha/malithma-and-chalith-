@@ -87,7 +87,7 @@ export default function SaveTheDate() {
       <div className="relative" ref={ref}>
         <div
           className="overflow-hidden rounded-2xl"
-          style={{ background: C.card, border: "1px solid rgba(199, 162, 75, 0.4)", boxShadow: "0 18px 38px -28px rgba(74, 97, 81, 0.35)" }}
+          style={{ background: C.card, border: "1px solid rgba(117, 109, 100, 0.4)", boxShadow: "0 18px 38px -28px rgba(43, 41, 39, 0.35)" }}
         >
           <button
             type="button"
@@ -96,18 +96,18 @@ export default function SaveTheDate() {
             aria-controls={menuId}
             onClick={() => setOpen((o) => !o)}
             className="flex w-full items-center gap-4 px-4 py-4 text-left transition-colors hover:bg-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 sm:px-5"
-            style={{ ["--tw-ring-color" as string]: "rgba(199, 162, 75, 0.6)" }}
+            style={{ ["--tw-ring-color" as string]: "rgba(117, 109, 100, 0.6)" }}
           >
-            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full" style={{ background: "linear-gradient(135deg, #4A6151, #3E5341)", color: C.cream }}>
+            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full" style={{ background: "linear-gradient(135deg, #2B2927, #2B2927)", color: C.cream }}>
               <CalendarHeart />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-lg leading-tight" style={{ fontFamily: F.marcellus, color: C.green }}>
+              <span className="block text-lg leading-tight" style={{ fontFamily: F.marcellus, color: C.primary }}>
                 Save Our Date
               </span>
               <motion.span
                 className="mt-0.5 block text-xs"
-                style={{ color: "rgba(58, 64, 57, 0.65)" }}
+                style={{ color: "rgba(51, 48, 45, 0.65)" }}
                 initial={{ opacity: 0, y: 4 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -116,8 +116,8 @@ export default function SaveTheDate() {
                 Add the wedding to your calendar
               </motion.span>
             </span>
-            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "rgba(74, 97, 81, 0.06)" }} aria-hidden="true">
-              <ChevronDown className="h-4 w-4 transition-transform duration-200" style={{ color: C.green, transform: open ? "rotate(180deg)" : "none" }} />
+            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "rgba(43, 41, 39, 0.06)" }} aria-hidden="true">
+              <ChevronDown className="h-4 w-4 transition-transform duration-200" style={{ color: C.primary, transform: open ? "rotate(180deg)" : "none" }} />
             </span>
           </button>
 
@@ -131,7 +131,7 @@ export default function SaveTheDate() {
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.25 }}
                 className="overflow-hidden"
-                style={{ borderTop: "1px solid rgba(199, 162, 75, 0.25)" }}
+                style={{ borderTop: "1px solid rgba(117, 109, 100, 0.25)" }}
               >
                 {options.map((o) => (
                   <li key={o.label} role="none">
@@ -142,8 +142,8 @@ export default function SaveTheDate() {
                         o.run();
                         setOpen(false);
                       }}
-                      className="w-full px-5 py-3 text-left text-[0.95rem] transition-colors hover:bg-[#FBF8F1]"
-                      style={{ fontFamily: F.marcellus, color: C.green }}
+                      className="w-full px-5 py-3 text-left text-[0.95rem] transition-colors hover:bg-[#FBFAF8]"
+                      style={{ fontFamily: F.marcellus, color: C.primary }}
                     >
                       {o.label}
                     </button>
@@ -162,7 +162,7 @@ export default function SaveTheDate() {
                 animate={{ opacity: 1, y: -8 }}
                 exit={{ opacity: 0 }}
                 className="rounded-full px-4 py-1.5 text-xs"
-                style={{ fontFamily: F.sans, background: C.green, color: C.cream }}
+                style={{ fontFamily: F.sans, background: C.primary, color: C.cream }}
               >
                 {toast}
               </motion.span>

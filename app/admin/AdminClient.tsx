@@ -13,9 +13,9 @@ const fieldStyle = {
   fontFamily: F.body,
   fontSize: 17,
   background: C.bg,
-  border: "1px solid rgba(199, 162, 75, 0.45)",
+  border: "1px solid rgba(117, 109, 100, 0.45)",
   color: C.ink,
-  ["--tw-ring-color" as string]: "rgba(199, 162, 75, 0.55)",
+  ["--tw-ring-color" as string]: "rgba(117, 109, 100, 0.55)",
 };
 const labelCls = "mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.18em]";
 
@@ -74,11 +74,11 @@ export default function AdminClient() {
     <main className="min-h-screen w-full px-5 py-10 sm:py-16" style={{ background: `linear-gradient(180deg, ${C.cream}, ${C.bg})`, color: C.ink, fontFamily: F.body }}>
       <div className="mx-auto max-w-xl">
         <header className="mb-8 text-center">
-          <span className="block text-[0.7rem] uppercase tracking-[0.34em]" style={{ fontFamily: F.sans, color: C.gold }}>
+          <span className="block text-[0.7rem] uppercase tracking-[0.34em]" style={{ fontFamily: F.sans, color: C.accent }}>
             Admin
           </span>
-          <h1 className="mt-2" style={{ fontFamily: F.deco, color: C.green, fontSize: "clamp(1.5rem,5vw,2.1rem)", letterSpacing: "0.05em" }}>
-            {inv.bride} <span style={{ fontFamily: F.script, color: C.gold }}>&amp;</span> {inv.groom}
+          <h1 className="mt-2" style={{ fontFamily: F.deco, color: C.primary, fontSize: "clamp(1.5rem,5vw,2.1rem)", letterSpacing: "0.05em" }}>
+            {inv.bride} <span style={{ fontFamily: F.script, color: C.accent }}>&amp;</span> {inv.groom}
           </h1>
           <p className="mt-1" style={{ color: C.muted }}>
             Invitation link &amp; WhatsApp message generator
@@ -88,11 +88,11 @@ export default function AdminClient() {
         <form
           onSubmit={generate}
           className="rounded-3xl p-6 sm:p-8"
-          style={{ background: C.card, border: "1px solid rgba(199, 162, 75, 0.35)", boxShadow: "0 30px 60px -40px rgba(70,40,30,0.4)" }}
+          style={{ background: C.card, border: "1px solid rgba(117, 109, 100, 0.35)", boxShadow: "0 30px 60px -40px rgba(50, 45, 40,0.4)" }}
         >
           <div className="grid gap-5 sm:grid-cols-[170px_1fr]">
             <div>
-              <label htmlFor="prefix" className={labelCls} style={{ fontFamily: F.sans, color: C.gold }}>
+              <label htmlFor="prefix" className={labelCls} style={{ fontFamily: F.sans, color: C.accent }}>
                 Select prefix
               </label>
               <select id="prefix" value={prefix} onChange={(e) => setPrefix(e.target.value as Prefix)} className={field} style={fieldStyle}>
@@ -104,7 +104,7 @@ export default function AdminClient() {
               </select>
             </div>
             <div>
-              <label htmlFor="guest" className={labelCls} style={{ fontFamily: F.sans, color: C.gold }}>
+              <label htmlFor="guest" className={labelCls} style={{ fontFamily: F.sans, color: C.accent }}>
                 Guest name
               </label>
               <input
@@ -131,7 +131,7 @@ export default function AdminClient() {
             <button
               type="submit"
               className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-transform active:scale-95"
-              style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#587261,#3E5341)", color: C.cream, boxShadow: "0 14px 30px -14px rgba(47,65,55,0.6)" }}
+              style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#4A4642,#2B2927)", color: C.cream, boxShadow: "0 14px 30px -14px rgba(28, 26, 25,0.6)" }}
             >
               <Link2 className="h-4 w-4" aria-hidden /> Generate Link
             </button>
@@ -150,22 +150,22 @@ export default function AdminClient() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               className="mt-6 rounded-3xl p-6 sm:p-8"
-              style={{ background: C.card, border: "1px solid rgba(199, 162, 75, 0.35)" }}
+              style={{ background: C.card, border: "1px solid rgba(117, 109, 100, 0.35)" }}
               aria-live="polite"
             >
               {stale && (
-                <p className="mb-4 rounded-xl px-4 py-2.5 text-sm" style={{ background: C.cream, color: C.greenDark }}>
+                <p className="mb-4 rounded-xl px-4 py-2.5 text-sm" style={{ background: C.cream, color: C.primaryDark }}>
                   The prefix or name has changed — click <b>Generate Link</b> again to update.
                 </p>
               )}
-              <h2 className={labelCls} style={{ fontFamily: F.sans, color: C.gold }}>
+              <h2 className={labelCls} style={{ fontFamily: F.sans, color: C.accent }}>
                 Greeting
               </h2>
-              <p className="mb-5" style={{ fontFamily: F.marcellus, color: C.green, fontSize: "1.3rem" }}>
+              <p className="mb-5" style={{ fontFamily: F.marcellus, color: C.primary, fontSize: "1.3rem" }}>
                 Dear {gen.display} ❤️
               </p>
 
-              <h2 className={labelCls} style={{ fontFamily: F.sans, color: C.gold }}>
+              <h2 className={labelCls} style={{ fontFamily: F.sans, color: C.accent }}>
                 Generated link
               </h2>
               <a
@@ -173,17 +173,17 @@ export default function AdminClient() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mb-5 block break-all rounded-xl px-4 py-3 text-[0.95rem] underline-offset-2 hover:underline"
-                style={{ fontFamily: F.sans, background: C.bg, border: "1px dashed rgba(199, 162, 75, 0.55)", color: C.greenDark }}
+                style={{ fontFamily: F.sans, background: C.bg, border: "1px dashed rgba(117, 109, 100, 0.55)", color: C.primaryDark }}
               >
                 {gen.link}
               </a>
 
-              <h2 className={labelCls} style={{ fontFamily: F.sans, color: C.gold }}>
+              <h2 className={labelCls} style={{ fontFamily: F.sans, color: C.accent }}>
                 Message preview
               </h2>
               <pre
                 className="whitespace-pre-wrap break-words rounded-xl px-4 py-4 text-[0.98rem] leading-relaxed"
-                style={{ fontFamily: F.body, background: C.bg, border: "1px solid rgba(199, 162, 75, 0.25)", color: C.ink }}
+                style={{ fontFamily: F.body, background: C.bg, border: "1px solid rgba(117, 109, 100, 0.25)", color: C.ink }}
               >
                 {gen.message}
               </pre>
@@ -200,7 +200,7 @@ export default function AdminClient() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
               className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm shadow-lg"
-              style={{ fontFamily: F.sans, background: C.green, color: C.cream }}
+              style={{ fontFamily: F.sans, background: C.primary, color: C.cream }}
             >
               <Check className="h-4 w-4" aria-hidden /> {toast}
             </motion.span>
@@ -218,7 +218,7 @@ function CopyButton({ disabled, onClick, children }: { disabled: boolean; onClic
       disabled={disabled}
       onClick={onClick}
       className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100"
-      style={{ fontFamily: F.sans, background: C.cream, color: C.greenDark, border: "1px solid rgba(199, 162, 75, 0.6)" }}
+      style={{ fontFamily: F.sans, background: C.cream, color: C.primaryDark, border: "1px solid rgba(117, 109, 100, 0.6)" }}
     >
       {children}
     </button>
