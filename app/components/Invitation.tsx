@@ -9,7 +9,7 @@ import Curtain from "./Curtain";
 import Rsvp from "./Rsvp";
 import SaveTheDate from "./SaveTheDate";
 import Wishes from "./Wishes";
-import { DiamondDivider, Monogram, Photo, Reveal, RingsIcon, SectionTitle } from "./ui";
+import { DiamondDivider, Monogram, Reveal, RingsIcon, SectionTitle } from "./ui";
 
 const NAV = [
   { id: "hero", label: "Home" },
@@ -84,7 +84,7 @@ export default function Invitation({ guest }: { guest?: string }) {
         isolation: "isolate",
       }}
     >
-      <audio ref={audio} src="/eucalyptus-seal/music.mp3" loop preload="auto" />
+      <audio ref={audio} src="/song.mp3" loop preload="auto" />
       <Curtain open={opened} onOpen={open} />
 
       {/* backdrops */}
@@ -205,13 +205,21 @@ export default function Invitation({ guest }: { guest?: string }) {
 
             <div className="order-1 flex min-w-0 justify-center md:order-2">
               <motion.div
-                className="lace group relative w-full overflow-hidden [--w:min(92%,380px)] sm:[--w:448px]"
-                style={{ aspectRatio: "4 / 5", background: C.card }}
+                className="relative w-[min(92%,380px)] overflow-hidden sm:w-md"
+                style={{ aspectRatio: "739 / 1317" }}
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={opened ? { opacity: 1, scale: 1 } : undefined}
                 transition={{ duration: 1.1, delay: 0.7, ease }}
               >
-                <Photo src={inv.heroPhoto} alt={`${inv.bride} and ${inv.groom}`} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/a.jpeg" alt="" className="h-full w-full object-cover" />
+                <div
+                  className="absolute inset-0 flex items-center justify-center"
+                  style={{ fontFamily: F.deco, color: C.primary, fontSize: "clamp(3.2rem, 14vw, 4.6rem)", lineHeight: 1 }}
+                  aria-label={`${inv.initials[0]} and ${inv.initials[1]}`}
+                >
+                  <Monogram />
+                </div>
               </motion.div>
             </div>
           </div>
@@ -226,14 +234,8 @@ export default function Invitation({ guest }: { guest?: string }) {
       <div className="relative" style={{ zIndex: 2 }}>
         <section id="story" className="mx-auto max-w-6xl px-6 py-16 sm:px-7 sm:py-24">
           <SectionTitle eyebrow="How It Began" first="OUR" accent="STORY" />
-          <Reveal className="-mt-8 mb-12 text-center sm:-mt-12 sm:mb-16">
+          <Reveal className="-mt-8 text-center sm:-mt-12">
             <p style={{ color: C.ink }}>Two hearts, one beautiful journey.</p>
-          </Reveal>
-          <Reveal
-            className="lace group relative mx-auto w-full [--w:min(92%,448px)] overflow-hidden"
-            style={{ aspectRatio: "4 / 5", background: "#fff" }}
-          >
-            <Photo src={inv.storyPhoto} fit="contain" alt={`Illustration of ${inv.bride} and ${inv.groom}`} />
           </Reveal>
         </section>
       </div>
@@ -351,18 +353,6 @@ export default function Invitation({ guest }: { guest?: string }) {
               style={{ borderRadius: "clamp(30px,7vw,78px) clamp(30px,7vw,78px) 20px 20px", border: "1px solid rgba(225, 220, 213,0.3)" }}
             />
             <div className="relative">
-              <div
-                className="mx-auto mb-8 w-[min(72%,280px)] overflow-hidden"
-                style={{ aspectRatio: "2 / 3", borderRadius: "200px 200px 16px 16px", border: "1px solid rgba(225, 220, 213,0.6)", boxShadow: "0 24px 48px -24px rgba(10,20,14,0.7)", padding: 6, background: "rgba(255,253,248,0.12)" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/photos/save-the-date.webp"
-                  alt={`Illustration of ${inv.bride} and ${inv.groom}`}
-                  className="h-full w-full object-cover"
-                  style={{ borderRadius: "194px 194px 11px 11px" }}
-                />
-              </div>
               <div className="text-[0.9rem] uppercase tracking-[0.4em]" style={{ fontFamily: F.sans, opacity: 0.9 }}>
                 Save the date
               </div>
