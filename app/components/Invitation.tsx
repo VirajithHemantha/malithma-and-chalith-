@@ -155,10 +155,51 @@ export default function Invitation({ guest }: { guest?: string }) {
 
       {/* hero */}
       <div className="relative" style={{ zIndex: 2 }}>
-        <section id="hero" className="relative mx-auto max-w-6xl px-6 pb-14 pt-10 sm:px-7 sm:pb-20 sm:pt-16">
-          <div className="grid items-center gap-10 md:grid-cols-[0.95fr_1.05fr] md:gap-12">
+        <section id="hero" className="relative h-svh w-full overflow-hidden">
+          <motion.div
+            className="absolute inset-0"
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={opened ? { opacity: 1, scale: 1 } : undefined}
+            transition={{ duration: 1.4, delay: 0.5, ease }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/a.jpeg" alt="" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-8 text-center">
+              <span className="text-[0.8rem] uppercase tracking-[0.35em] sm:text-sm" style={{ fontFamily: F.serif, color: "#4A3F33" }}>
+                Together Forever
+              </span>
+              <div className="flex w-full max-w-sm items-center gap-3" style={{ color: "#B8924A" }}>
+                <span className="h-px flex-1" style={{ background: "#C9A45C" }} />
+                <span aria-hidden="true">♡♡</span>
+                <span className="h-px flex-1" style={{ background: "#C9A45C" }} />
+              </div>
+              <div
+                style={{ fontFamily: F.deco, color: C.primary, fontSize: "clamp(3.4rem, 15vw, 5.5rem)", lineHeight: 1 }}
+                aria-label={`${inv.initials[0]} and ${inv.initials[1]}`}
+              >
+                <Monogram />
+              </div>
+              <div style={{ fontFamily: F.script, color: "#A67C34", lineHeight: 1.05 }}>
+                <span className="block" style={{ fontSize: "clamp(3rem, 14vw, 5rem)" }}>{inv.bride}</span>
+                <div className="my-1 flex w-full items-center gap-4">
+                  <span className="h-px flex-1" style={{ background: "#C9A45C" }} />
+                  <span style={{ fontSize: "clamp(1.8rem, 8vw, 2.6rem)" }}>and</span>
+                  <span className="h-px flex-1" style={{ background: "#C9A45C" }} />
+                </div>
+                <span className="block" style={{ fontSize: "clamp(3rem, 14vw, 5rem)" }}>{inv.groom}</span>
+              </div>
+              <div className="flex w-full max-w-sm items-center gap-3" style={{ color: "#B8924A" }}>
+                <span className="h-px flex-1" style={{ background: "#C9A45C" }} />
+                <RingsIcon />
+                <span className="h-px flex-1" style={{ background: "#C9A45C" }} />
+              </div>
+            </div>
+          </motion.div>
+        </section>
+        <section className="relative flex justify-center px-6 py-14 sm:px-7 sm:py-20">
+          <div className="relative w-full max-w-xl">
             <motion.div
-              className="lace order-2 flex min-w-0 flex-col items-center gap-5 px-3 py-9 text-center sm:px-6 md:order-1"
+              className="lace flex min-w-0 flex-col items-center gap-5 px-3 py-9 text-center sm:px-6"
               style={{ background: C.card }}
               initial={{ opacity: 0, y: 20 }}
               animate={opened ? { opacity: 1, y: 0 } : undefined}
@@ -202,26 +243,6 @@ export default function Invitation({ guest }: { guest?: string }) {
                 {inv.dateLong}
               </p>
             </motion.div>
-
-            <div className="order-1 flex min-w-0 justify-center md:order-2">
-              <motion.div
-                className="relative w-[min(92%,380px)] overflow-hidden sm:w-md"
-                style={{ aspectRatio: "739 / 1317" }}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={opened ? { opacity: 1, scale: 1 } : undefined}
-                transition={{ duration: 1.1, delay: 0.7, ease }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/a.jpeg" alt="" className="h-full w-full object-cover" />
-                <div
-                  className="absolute inset-0 flex items-center justify-center"
-                  style={{ fontFamily: F.deco, color: C.primary, fontSize: "clamp(3.2rem, 14vw, 4.6rem)", lineHeight: 1 }}
-                  aria-label={`${inv.initials[0]} and ${inv.initials[1]}`}
-                >
-                  <Monogram />
-                </div>
-              </motion.div>
-            </div>
           </div>
         </section>
       </div>
