@@ -1,18 +1,18 @@
 // All invitation content lives here — edit this file to personalise the template.
 
 export const C = {
-  bg: "#FBFAF8",
-  ink: "#33302D",
-  primary: "#2B2927",
-  primaryDark: "#1C1A19",
-  primaryMid: "#4A4642",
-  primaryDeep: "#2B2927",
-  accentSoft: "#8C857B",
-  accent: "#756D64",
-  accentLight: "#CFC8BE",
-  muted: "#5F5952",
-  card: "#FFFFFF",
-  cream: "#FAF8F5",
+  bg: "#FBF5EA",
+  ink: "#4A3F33",
+  primary: "#2E2A25",
+  primaryDark: "#1F1B17",
+  primaryMid: "#8A6A35",
+  primaryDeep: "#2E2A25",
+  accentSoft: "#B8924A",
+  accent: "#A67C34",
+  accentLight: "#E6D3A8",
+  muted: "#6B5B47",
+  card: "#FFFBF3",
+  cream: "#F8F0E1",
 };
 
 export const F = {

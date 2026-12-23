@@ -163,7 +163,7 @@ export default function Invitation({ guest }: { guest?: string }) {
             transition={{ duration: 1.4, delay: 0.5, ease }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/a.jpeg" alt="" className="h-full w-full object-cover" />
+            <img src="/Elegant%20Ivory%20Floral%20Gold%20Frame%20(1).png" alt="" className="h-full w-full object-cover" />
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-8 text-center">
               <span className="text-[0.8rem] uppercase tracking-[0.35em] sm:text-sm" style={{ fontFamily: F.serif, color: "#4A3F33" }}>
                 Together Forever
