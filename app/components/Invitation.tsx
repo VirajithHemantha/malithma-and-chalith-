@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Heart, MapPin } from "lucide-react";
+import { ChevronUp, Heart, MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { C, F, invitation as inv } from "../data";
 import Countdown from "./Countdown";
@@ -13,7 +13,6 @@ import { DiamondDivider, Monogram, Reveal, RingsIcon, SectionTitle } from "./ui"
 
 const NAV = [
   { id: "hero", label: "Home" },
-  { id: "story", label: "Our Story" },
   { id: "events", label: "Details" },
   { id: "rsvp", label: "RSVP" },
   { id: "venue", label: "Location" },
@@ -194,9 +193,23 @@ export default function Invitation({ guest }: { guest?: string }) {
                 <span className="h-px flex-1" style={{ background: "#C9A45C" }} />
               </div>
             </div>
+            {/* the sticky header pushes the hero down, so sit clear of the fold */}
+            <motion.a
+              href="#invite"
+              aria-label="Swipe up to see the invitation"
+              className="absolute inset-x-0 bottom-[84px] mx-auto flex w-fit flex-col items-center rounded-full px-6 pb-2.5 pt-1.5"
+              style={{ background: "rgba(255, 251, 243, 0.88)", border: `1px solid ${C.accentSoft}`, color: C.primaryMid, boxShadow: "0 10px 24px -12px rgba(50, 45, 40, 0.5)" }}
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <ChevronUp className="h-5 w-5" strokeWidth={1.8} aria-hidden />
+              <span className="text-[0.68rem] font-semibold uppercase leading-none tracking-[0.26em]" style={{ fontFamily: F.sans }}>
+                Swipe up
+              </span>
+            </motion.a>
           </motion.div>
         </section>
-        <section className="relative flex justify-center px-6 py-14 sm:px-7 sm:py-20">
+        <section id="invite" className="relative flex justify-center px-6 py-14 sm:px-7 sm:py-20">
           <div className="relative w-full max-w-xl">
             <motion.div
               className="lace flex min-w-0 flex-col items-center gap-5 px-3 py-9 text-center sm:px-6"
@@ -249,16 +262,6 @@ export default function Invitation({ guest }: { guest?: string }) {
 
       <div className="relative" style={{ zIndex: 2 }}>
         <Countdown />
-      </div>
-
-      {/* story */}
-      <div className="relative" style={{ zIndex: 2 }}>
-        <section id="story" className="mx-auto max-w-6xl px-6 py-16 sm:px-7 sm:py-24">
-          <SectionTitle eyebrow="How It Began" first="OUR" accent="STORY" />
-          <Reveal className="-mt-8 text-center sm:-mt-12">
-            <p style={{ color: C.ink }}>Two hearts, one beautiful journey.</p>
-          </Reveal>
-        </section>
       </div>
 
       {/* events */}
